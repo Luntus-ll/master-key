@@ -135,3 +135,61 @@ void deleteAccount() {
         }
     }
 }
+
+void generatePassword() {
+    cout << "\nГенератор паролей\n";
+    int length;
+    cout << "Длина пароля (6-20): ";
+    cin >> length;
+
+    if (length < 6) length = 6;
+    if (length > 20) length = 20;
+
+    string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%";
+    string password;
+
+    for (int i = 0; i < length; i++) {
+        password += chars[rand() % chars.length()];
+    }
+
+    cout << "Ваш пароль: " << password << endl;
+}
+
+int main() {
+    setlocale(LC_ALL, "RUS");
+    srand(time(0));
+    loadFromFile();
+
+    int choice;
+
+    do {
+        cout << "\nМенеджер паролей\n";
+        cout << "1. Добавить аккаунт\n";
+        cout << "2. Список аккаунтов\n";
+        cout << "3. Поиск\n";
+        cout << "4. Удалить аккаунт\n";
+        cout << "5. Сгенерировать пароль\n";
+        cout << "6. Выход\n";
+        cout << "Выбор: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1: addAccount(); break;
+        case 2: viewAccounts(); break;
+        case 3: searchAccount(); break;
+        case 4: deleteAccount(); break;
+        case 5: generatePassword(); break;
+        case 6: cout << "До свидания\n"; break;
+        default: cout << "Неверный выбор\n";
+        }
+
+        if (choice != 6) {
+            cout << "\nНажмите Enter";
+            cin.ignore();
+            cin.get();
+        }
+
+    } while (choice != 6);
+
+    return 0;
+}
